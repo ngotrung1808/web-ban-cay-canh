@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>bài 2</title>
+    <style>
+        *{
+           margin: 0;
+           padding: 0;
+        }
+        .wrapper{
+            margin: 20px auto;
+            width: 1110px;
+            height: 500px;
+        }
+        .content{
+            width: 78%;
+            height: 500px;
+            float: left;
+            background-color: yellow;
+        }
+        .right{
+            width: 19%;
+            height: 500px;
+            float: left;
+            margin-bottom: 10px;
+        }
+        .right img{
+            width: 180px;
+            height: 150px;
+            margin-bottom: 12px;
+            padding-left: 10px;
+            padding-top: 5px;
+        }
+        iframe{
+            width: 100%;
+            height: 500px;
+        }
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+        <div class="content">
+            <iframe src="video1.html" allow="autoplay" frameborder="0" name="MyFrame"></iframe>
+        </div>
+
+        <div class="right">
+            <a href="video1.html" target="MyFrame"><img src="../images/fpt-polytechnic-1.jpeg" alt=""></a>
+            <a href="video2.html" target="MyFrame"><img src="../images/fpt.webp" alt=""></a>
+            <a href="video3.html" target="MyFrame"><img src="../images/sv poly.webp" alt=""></a>
+        </div>
+    </div>
+</body>
+</html>

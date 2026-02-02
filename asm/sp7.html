@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tên sản phẩm</title>
+     <link rel="shortcut icon" href="../images/tree.png" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        .row    
+        {
+            width: 60%;
+            display: flex;
+            margin: auto;
+            /* border: 1px solid; */
+            flex-wrap: wrap;
+            position: absolute;
+            transform: translate(-50%,-50%);
+            top: 50%;
+            left: 50%;
+            background-color: #ddd;
+        }
+        .close
+        {
+            position: absolute;
+            border: 1px solid;
+            top: 0;
+            right: 0;
+            padding: 3px 5px;
+        }
+
+        .form-control
+        {
+            width: 100%;
+            margin-bottom: 15px;
+        }
+        .left,.right
+        {
+            width: 50%;
+        }
+        .right
+        {
+            padding: 20px 30px;
+            /* flex-direction: column; */
+        }
+        .left img
+        {
+            width: 100%;
+        }
+        .gia
+        {
+            font-size: 16px;
+        }
+        .gia del
+        {
+            color: rgb(184, 181, 181);
+            margin-right: 20px;
+        }
+        .giaban
+        {
+            font-weight: bold;
+        }
+        .them
+        {
+            width: 100%;
+            display: flex;
+        }
+        input[type="number"]
+        {
+            width: 50px;
+            padding: 10px ;
+            margin-right: 10px;
+        }
+        button
+        {
+            padding: 10px 20px;
+            background-color: darkgreen;
+            color: white;
+            padding: 10px 12px;
+            border: none;
+            border-radius: 5px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+            min-width: 100px;
+        }
+        button:hover {
+            background-color: yellowgreen;
+        }
+        .binh-luan {
+            display: block;
+            clear: both;
+            margin-top: 550px; 
+        }
+    </style>
+</head>
+<body>
+    <div class="binh-luan">
+        <div id="fb-root"></div>
+        <script async defer crossorigin="anonymous" src="https://connect.facebook.net/vi_VN/sdk.js#xfbml=1&version=v22.0"></script>
+    </div>
+
+    <div id="fb-root"></div>
+    <script async defer crossorigin="anonymous" src="https://connect.facebook.net/vi_VN/sdk.js#xfbml=1&version=v22.0"></script>
+
+    <div class="row">
+        <a href="index.html" class="close"><i class="fa-solid fa-xmark"></i></a>
+        <div class="left">
+            <a href=""><img src="../images/cay-sung-my-vuon-cay-viet.jpg" alt=""></a>
+        </div>
+        <div class="right">
+            <h2 class="form-control">Cây Sung Mỹ</h2>
+            <div class="form-control">
+                <del>500.000VNĐ</del> <span class="giaban">250.000VNĐ</span>
+            </div>
+            
+            <p class="form-control">Cây Sung Mỹ ra trái quanh năm, trái ngọt. Cây có sức sống tốt tượng trưng cho sự sung túc và tiền tài.</p>
+
+            <div class="form-control">
+                <input type="number" name="" id="" min="1" max="10" value="1">
+                <a href="thongtinGiohang.html"><button class="cart-container">THÊM VÀO GIỎ HÀNG</button></a>
+            </div>
+        </div>
+        <div class="fb-like" data-href="http://127.0.0.1:5500/asm/sp7.html" data-width="1000" data-layout="" data-action="" data-size="" data-share="true"></div>
+    </div>
+    <div class="fb-comments" data-href="http://127.0.0.1:5500/asm/sp8.html" data-width="1265" data-numposts="5"></div>
+</body>
+</html>

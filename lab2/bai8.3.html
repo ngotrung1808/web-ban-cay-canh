@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FPT Polytechnic</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            position: relative;
+            height: 400px;
+        }
+
+        .header img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .top-right {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background-color: orangered;
+            padding: 10px 20px;
+            border-bottom-left-radius: 30px;
+            box-shadow: 0 5px 5px gray;
+            display: flex;
+            gap: 15px;
+        }
+
+        .top-right a {
+            text-decoration: none;
+            font-weight: bold;
+            color: white;
+            font-variant: small-caps;
+        }
+
+        .top-right a:hover {
+            color: white;
+        }
+
+        .company-info {
+            position: absolute;
+            bottom: 40px;
+            left: 15px;
+        }
+
+        .company-info p {
+            font-size: 50px;
+            font-variant: small-caps;
+            color: white;
+            text-shadow: 0 0 5px red;
+            font-weight: bold;
+            border-bottom: 4px solid orangered; 
+        }
+        .company-info span {
+            font-size: 26px;
+            font-variant: small-caps;
+            letter-spacing: 5px;
+            color: black;
+        }
+        .menu>ul>li{
+            display:inline-block;
+            position: relative;
+        }
+        .menu>ul>li>a{
+            display:block;
+        }
+        .menu ul ul{
+            position: absolute;
+            display: none;
+            padding: 0;
+            margin: 0;
+            list-style: none;
+            border-radius: 3px;
+            width: 200px;
+            background-color: white;
+            box-shadow: 0 0 1px gray;
+        }
+        .menu ul ul a{
+            display: block;
+            line-height: 30px;
+            color: orangered;
+            text-decoration: none;
+            font-variant: small-caps;
+            font-size: larger;
+            padding: 0 10px;
+        }
+        .menu>ul>li:hover>ul{
+            display: block;
+        }
+        .menu>ul{
+            padding: 0;
+            margin: 0;
+            list-style: none;
+            border-radius: 3px;
+            background-color: orangered;
+            text-align: center;
+        } 
+        .menu>ul>li>a{
+            text-decoration: none;
+            font-variant: small-caps;
+            font-size: larger;
+            color: white;
+            padding: 0 10px;
+            line-height: 40px;
+        }
+        .menu>ul>li>a:hover{
+            color:yellow
+        }
+        .menu ul ul a:hover{
+            background-color: orangered;
+            color: white;
+        }
+        .container > article {
+            min-height: 400px;
+            width: 75%;
+            background-color: white;
+            float: left;
+        }
+        
+        .vmenu{
+            max-width: 400px;
+            margin: 10px;
+            list-style: none;
+            border-radius: 5px;
+            box-shadow: 0 0 2px gray;
+        }
+        .vmenu a{
+            background-image: url(../images/mui\ ten.png);
+            background-size: 15px;
+            background-position: 10px center;
+            background-repeat: no-repeat;
+            display: block;
+            font-variant: small-caps;
+            font-size: larger;
+            text-decoration: none;
+            padding: 8px 5px 8px 30px;
+            color: orange;
+            border-bottom: 1px dotted orange;
+        }
+        .vmenu a:hover{
+            background-image: url(../images/mui\ ten.png);
+            background-color: orange;
+            background-size: 15px;
+            background-position: 10px center;
+            background-repeat: no-repeat;
+            color: white;
+            border-bottom: 1px dotted white;
+            font-weight: bolder;
+        }
+        .container > aside {
+            min-height: 400px;
+            width: 25%;
+            background-color: white;
+            float: right;
+            color: orangered;
+        }
+        .container > aside ul li a{
+            color: orangered;
+        }
+        
+        .container > footer {
+            border-top: 5px double orangered;
+            line-height: 40px;
+            background-color: lightcyan;
+            text-align: center;
+            font-variant: small-caps;
+            clear: both;
+        }
+        .company-info {
+            position: absolute;
+            bottom: 40px;
+            left: 15px;
+        }
+
+        .company-info p {
+            font-size: 50px;
+            font-variant: small-caps;
+            color: white;
+            text-shadow: 0 0 5px red;
+            font-weight: bold;
+            border-bottom: 4px solid orangered; 
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header">
+                <img src="../images/anhnen.jpg" alt="">
+                <div class="top-right">
+                    <a href="#">Đăng nhập</a>
+                    <a href="#">Đăng kí</a>
+                    <a href="#">Quên mật khẩu</a>
+                </div>
+    
+            <div class="company-info">
+                <p>FPT Polytechnic</p>
+                <span>Thực học - Thực nghiệp</span>
+            </div>    
+        </div>
+        </header>
+        <nav class="menu">
+            <ul>
+                <li><a href="#">Trang chủ</a></li>
+                <li><a href="#">Giới thiệu</a></li>
+                <li>
+                        <a href="#">Liên hệ</a>
+                    <ul>
+                        <li><a href="#">Mobile</a></li>
+                        <li><a href="#">Email</a></li>  
+                    </ul>
+                </li>
+                <li><a href="#">Góp ý</a></li>
+                <li><a href="#">Gỏi đáp</a></li>
+            </ul>
+        </nav>
+
+        <article></article>
+
+        <aside>
+        <ul class="vmenu">
+            <li><a href="#">Máy tính xách tay</a></li>
+            <li><a href="#">Điện thoại di động</a></li>
+            <li><a href="#">Máy quay phim</a></li>
+            <li><a href="#">Máy chụp ảnh</a></li>
+            <li><a href="#">Tủ lạnh</a></li>
+            <li><a href="#">Đồng hồ đeo tay</a></li>
+            <li><a href="#">Đồng hồ treo tường</a></li>
+            <li><a href="#">Máy giặt</a></li>
+            <li><a href="#">Bàn là</a></li>
+        </ul>
+        </aside>
+
+        <footer>
+            FPT Polytechnic © 2017. All rights reserved.
+        </footer>
+        
+    </div>
+</body>
+</html>

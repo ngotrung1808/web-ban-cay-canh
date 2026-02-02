@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            position: relative;
+            height: 400px;
+        }
+
+        .header img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .top-right {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background-color: orangered;
+            padding: 10px 20px;
+            border-bottom-left-radius: 30px;
+            box-shadow: 0 5px 5px gray;
+            display: flex;
+            gap: 15px;
+        }
+
+        .top-right a {
+            text-decoration: none;
+            font-weight: bold;
+            color: white;
+            font-variant: small-caps;
+        }
+
+        .top-right a:hover {
+            color: white;
+        }
+
+        .company-info {
+            position: absolute;
+            bottom: 40px;
+            left: 15px;
+        }
+
+        .company-info p {
+            font-size: 50px;
+            font-variant: small-caps;
+            color: white;
+            text-shadow: 0 0 5px red;
+            font-weight: bold;
+            border-bottom: 4px solid orangered; 
+        }
+        .company-info span {
+            font-size: 26px;
+            font-variant: small-caps;
+            letter-spacing: 5px;
+            color: black;
+        }
+        .nav {
+            background-color: orangered;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 20px;
+        }
+        .menu {
+            display: flex;
+            gap: 30px;
+            padding: 0;
+        }
+
+        .menu li {
+            list-style: none;
+        }
+        .menu li a {
+            color: white;
+            font-variant: small-caps;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 8px 15px;
+        }
+
+        .menu li a:hover {
+            border-radius: 5px;
+        }
+        .language {
+            display: flex;
+            gap: 15px;
+            margin-right: 20px;
+        }
+
+        .language li {
+            list-style: none;
+        }
+
+        .language li a {
+            text-decoration: none;
+            color: white;
+            font-variant: small-caps;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <img src="../images/anhnen.jpg" alt="">
+            <div class="top-right">
+                <a href="#">Đăng nhập</a>
+                <a href="#">Đăng kí</a>
+                <a href="#">Quên mật khẩu</a>
+        </div>
+
+        <div class="company-info">
+            <p>FPT Polytechnic</p>
+            <span>Thực học - Thực nghiệp</span>
+        </div>    
+    </div>
+
+    <div class="nav">
+        <div class="nav-left">
+            <ul class="menu">
+                <li><a href="#">Trang chủ </a></li>
+                <li><a href="#">Giới thiệu </a></li>
+                <li><a href="#">Hỏi đáp </a></li>
+                <li><a href="#">Liên hệ </a></li>
+                <li><a href="#">Sản phẩm</a></li>
+            </ul>
+        </div>
+
+        <div class="nav-right">
+            <ul class="language">
+                <li><a href="">English</a></li>
+                <li><a href="">Tiếng Việt</a></li>
+            </ul>
+        </div>
+    </div>
+    
+    
+</div>
+</body>
+</html>

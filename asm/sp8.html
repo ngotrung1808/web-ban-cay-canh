@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tên sản phẩm</title>
+     <link rel="shortcut icon" href="../images/tree.png" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f4f4f4;
+        }
+
+        .row {
+            width: 68%; /* Tăng chiều rộng để khớp với hình */
+            display: flex;
+            margin: 50px auto; /* Điều chỉnh margin */
+            flex-wrap: wrap;
+            position: relative; /* Dùng relative thay vì absolute */
+            transform: none; /* Bỏ transform để không bị lệch */
+            top: auto;
+            left: auto;
+            background-color: #fff; /* Nền trắng */
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            padding: 20px;
+        }
+
+        .close {
+            position: absolute;
+            border: none; /* Bỏ border */
+            top: 0px;
+            left: 2px;
+            padding: 0;
+            color: #555;
+            font-size: 20px;
+        }
+
+        .form-control {
+            width: 100%;
+            margin-bottom: 15px;
+        }
+
+        .left,.right{
+            width: 50%;
+        }
+
+        .left{
+            padding-right: 20px;
+        }
+
+        .right{
+            padding-left: 20px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .left img{
+            width: 100%;
+            height: auto;
+            aspect-ratio: 1 / 1; 
+            display: block;
+            margin-bottom: 10px;
+            object-fit: cover;
+            cursor: pointer;
+        }
+
+        .product-thumbnails {
+            display: flex;
+            gap: 5px;
+        }
+
+        .product-thumbnails img {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            cursor: pointer;
+            border: 1px solid #ccc;
+        }
+
+        .gia del{
+            color: rgb(184, 181, 181);
+            margin-right: 10px; /* Điều chỉnh khoảng cách */
+        }
+
+        .giaban{
+            font-size: 24px;
+            color: #e74c3c;
+        }
+
+        .them{
+            display: flex;
+            align-items: center;
+            margin-top: 15px;
+            width: 100%;
+        }
+
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            margin-right: 15px;
+        }
+
+        .quantity-control button {
+            background-color: transparent;
+            color: #333;
+            border: none;
+            font-size: 20px;
+            padding: 5px 10px;
+        }
+
+        input[type="number"]{
+            width: 40px;
+            padding: 5px;
+            border: none;
+            text-align: center;
+        }
+
+        input[type="number"]::-webkit-outer-spin-button,
+        input[type="number"]::-webkit-inner-spin-button {
+            -webkit-appearance: none; /* ẩn mũi tên trong Chrome, Safari */
+            margin: top;
+        }
+
+        .buy-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            width: 100%;
+        }
+
+        .add-to-cart-btn, .buy-now-btn {
+            width: 50%;
+            padding: 15px;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;
+            color: white;
+            border: none;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+        }
+
+        .add-to-cart-btn {
+            flex-grow: 1; 
+            padding: 15px;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;
+            color: white;
+            border: none;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+            background-color: #f39c12;
+        }
+
+        .buy-now-btn {
+            background-color: #e74c3c;
+            width: 100%; 
+            padding: 15px;
+            border-radius: 5px;
+            font-size: 16px;
+            font-weight: bold;
+            color: white;
+            border: none;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+        }
+
+        .binh-luan {
+            margin-top: 20px;
+            margin-left: 10%;
+            width: 80%;
+        }
+        .accordion {
+            background-color: gray;
+            color: white;
+            cursor: pointer;
+            padding: 12px;
+            width: 100%;
+            border: none;
+            text-align: left;
+            outline: none;
+            font-size: 18px;
+            transition: 0.3s;
+    }
+        .active, .accordion:hover {
+                background-color: gray;
+    }
+    .panel {
+      padding: 10px;
+      display: none;
+      background-color: #f1f1f1;
+      border: 1px solid #ccc;
+    }
+    /* Container của ảnh phải có position: relative để các phần tử con có thể được định vị tương đối so với nó */
+    .product-image-container {
+        position: relative;
+    /* Các thuộc tính khác của container (ví dụ: chiều rộng, chiều cao, overflow) */
+    }
+
+    /* Định vị nút chia sẻ vào góc dưới bên trái */
+    .share-wrapper {
+        position: absolute; /* Đặt vị trí tuyệt đối */
+        bottom: 5px; /* Cách đáy 5px */
+        left: 5px; /* Cách lề trái 5px */
+        z-index: 10; /* Đảm bảo nút nằm trên ảnh */
+    }
+    .comment-section {
+    margin-top: -50px; /* Tăng khoảng cách 20px từ phần tử phía trên */
+    padding-top: 10px; /* Tùy chọn: Tăng khoảng trống bên trong phần tử */
+    }
+    </style>
+</head>
+<body>
+    <!--<div class="binh-luan">
+        <div id="fb-root"></div>
+        <script async defer crossorigin="anonymous" src="https://connect.facebook.net/vi_VN/sdk.js#xfbml=1&version=v22.0"></script>
+    </div>
+    <div id="fb-root"></div>
+    <script async defer crossorigin="anonymous" src="https://connect.facebook.net/vi_VN/sdk.js#xfbml=1&version=v22.0"></script>-->
+
+    <div class="row">
+     <a href="index.html" class="close"><i class="fa-solid fa-xmark"></i></a>
+        <div class="left">
+             <img src="../images/cay-da-bup-do.jpg" alt="Cây Đa Búp Đỏ" id="main-image">
+         <div class="product-thumbnails">
+                 <img src="../images/cay-da-bup-do-vuoncayviet.jpg" alt="Thumb 1" class="thumb-img active">
+                 <img src="../images/cdbd.jpg" alt="Thumb 2" class="thumb-img">
+                 <img src="../images/da-bup-do.jpg" alt="Thumb 3" class="thumb-img">
+                 <img src="../images/da-bup-do-sohala3.jpg" alt="Thumb 4" class="thumb-img">
+         </div>
+         <!--<div class="fb-like" data-href="http://127.0.0.1:5500/asm/sp8.html" data-width="1000" data-layout="" data-action="" data-size="" data-share="true"></div>-->
+     </div>
+ <div class="right">
+         <h2 class="form-control">Cây Đa Búp Đỏ</h2>
+            <div class="form-control">
+                 <i class="fa-solid fa-eye"></i> 5,658 lượt xem
+             </div>
+             <button class="accordion">Mô tả sản phẩm</button>
+                <div class="panel">
+                    <p>Cây Đa Búp Đỏ là biểu tượng của sức sống dẻo dai, sự trường tồn, biểu tượng thần quyền và tâm linh của con người.</p>
+                </div>
+         <div class="form-control">
+        <del>400.000 VNĐ</del> <span class="giaban">200.000 VNĐ</span>
+         </div>
+
+         <div class="them">
+             <div class="quantity-control">
+                 <button id="decrease-btn" style="background-color: green;">-</button>
+                 <input type="number" id="quantity" min="1" max="10" value="1">
+                 <button id="increase-btn" style="background-color: green;">+</button>
+             </div>
+             <a href="thongtinGiohang.html" class="add-to-cart-btn" class="buy-now-btn" data-name="Cây Đa Búp Đỏ" data-price="200000" data-img="../images/cay-da-bup-do.jpg">THÊM VÀO GIỎ HÀNG</a>
+         </div>
+             <div class="buy-buttons">
+                 <a href="thongtinGiohang.html" class="buy-now-btn">MUA NGAY</a>
+             </div>
+         </div>
+        </div>
+    </div>
+    <!--<div class="comment-section">
+         <div class="fb-comments" data-href="http://127.0.0.1:5500/asm/sp8.html" data-width="1265" data-numposts="5"></div>
+    </div>-->
+
+<script>
+    const acc = document.getElementsByClassName("accordion");
+    for (let i = 0; i < acc.length; i++) {
+      acc[i].onclick = function () {
+        this.classList.toggle("active");
+        const panel = this.nextElementSibling;
+        panel.style.display = panel.style.display === "block" ? "none" : "block";
+      };
+    }
+</script>
+
+<script>
+    // Hàm để thêm sản phẩm vào giỏ hàng
+    function addToCart(button) {
+        const productName = button.getAttribute('data-name');
+        const productPrice = parseFloat(button.getAttribute('data-price'));
+        const productImg = button.getAttribute('data-img');
+
+        // Lấy giỏ hàng hiện có từ localStorage
+        let cartItems = JSON.parse(localStorage.getItem('cartItems')) || [];
+
+        // Kiểm tra nếu sản phẩm đã tồn tại
+        const existingItem = cartItems.find(item => item.name === productName);
+
+        if (existingItem) {
+            // Nếu có, tăng số lượng
+            existingItem.quantity += 1;
+        } else {
+            // Nếu chưa, thêm sản phẩm mới
+            cartItems.push({
+                name: productName,
+                price: productPrice,
+                img: productImg,
+                quantity: 1
+            });
+        }
+
+        // Lưu giỏ hàng đã cập nhật vào localStorage
+        localStorage.setItem('cartItems', JSON.stringify(cartItems));
+
+        // Cập nhật số lượng sản phẩm trên icon giỏ hàng ngay lập tức
+        updateCartCount();
+
+    }
+
+    // Hàm cập nhật số lượng sản phẩm trên icon giỏ hàng
+    function updateCartCount() {
+        const cartItems = JSON.parse(localStorage.getItem("cartItems")) || [];
+        const cartCount = cartItems.reduce((total, item) => total + item.quantity, 0);
+        const countEl = document.getElementById("cart-count");
+        if (countEl) {
+            countEl.textContent = `(${cartCount})`;
+        }
+    }
+    
+    // Gọi hàm này khi trang được tải để hiển thị số lượng giỏ hàng ban đầu
+    window.onload = updateCartCount;
+</script>
+
+<script>
+    // Lắng nghe sự kiện khi trang đã tải xong
+    document.addEventListener("DOMContentLoaded", function () {
+        // Khai báo các nút và yếu tố cần thiết
+        const addToCartBtn = document.querySelector('.add-to-cart-btn');
+        const decreaseBtn = document.getElementById('decrease-btn');
+        const increaseBtn = document.getElementById('increase-btn');
+        const quantityInput = document.getElementById('quantity');
+        const mainImage = document.getElementById('main-image');
+        const thumbImages = document.querySelectorAll('.thumb-img');
+        const accordionBtn = document.querySelector('.accordion');
+        const panel = document.querySelector('.panel');
+
+        // Chức năng chuyển đổi hình ảnh
+        if (thumbImages.length > 0 && mainImage) {
+            thumbImages.forEach(thumb => {
+                thumb.addEventListener('click', () => {
+                    // Xóa class 'active' khỏi tất cả các hình ảnh thu nhỏ
+                    thumbImages.forEach(img => img.classList.remove('active'));
+                    // Thêm class 'active' vào hình ảnh được click
+                    thumb.classList.add('active');
+                    // Cập nhật hình ảnh chính
+                    mainImage.src = thumb.src;
+                });
+            });
+        }
+        
+        // Chức năng tăng giảm số lượng sản phẩm
+        if (decreaseBtn && increaseBtn && quantityInput) {
+            decreaseBtn.addEventListener('click', () => {
+                let currentValue = parseInt(quantityInput.value);
+                if (currentValue > 1) {
+                    quantityInput.value = currentValue - 1;
+                }
+            });
+
+            increaseBtn.addEventListener('click', () => {
+                let currentValue = parseInt(quantityInput.value);
+                quantityInput.value = currentValue + 1;
+            });
+        }
+
+        // Chức năng THÊM VÀO GIỎ HÀNG
+        if (addToCartBtn && quantityInput) {
+            addToCartBtn.addEventListener('click', function (e) {
+                e.preventDefault(); // Ngăn liên kết chuyển hướng trang
+
+                const productName = this.getAttribute('data-name');
+                const productPrice = parseFloat(this.getAttribute('data-price'));
+                const productImg = this.getAttribute('data-img');
+                const quantity = parseInt(quantityInput.value);
+
+                if (!productName || isNaN(productPrice) || isNaN(quantity)) {
+                    alert('Thông tin sản phẩm không hợp lệ!');
+                    return;
+                }
+
+                let cartItems = JSON.parse(localStorage.getItem('cartItems')) || [];
+
+                const existingItemIndex = cartItems.findIndex(item => item.name === productName);
+
+                if (existingItemIndex > -1) {
+                    // Sản phẩm đã tồn tại, cập nhật số lượng
+                    cartItems[existingItemIndex].quantity += quantity;
+                } else {
+                    // Sản phẩm chưa có, thêm mới
+                    cartItems.push({
+                        name: productName,
+                        price: productPrice,
+                        img: productImg,
+                        quantity: quantity
+                    });
+                }
+
+                localStorage.setItem('cartItems', JSON.stringify(cartItems));
+
+                // Hiển thị thông báo trước khi chuyển trang
+                alert('Đã thêm sản phẩm vào giỏ hàng!');
+
+                // Cập nhật số lượng trên icon giỏ hàng
+                updateCartCount();
+
+                // Chuyển hướng trang sau khi đã hoàn thành các bước trên
+                window.location.href = 'thongtinGiohang.html';
+            });
+        }
+        // Chức năng MUA NGAY
+        const buyNowBtn = document.querySelector('.buy-now-btn');
+            if (buyNowBtn && quantityInput) {
+                buyNowBtn.addEventListener('click', function (e) {
+                e.preventDefault();
+
+        const addToCartBtn = document.querySelector('.add-to-cart-btn');
+        const productName = addToCartBtn.getAttribute('data-name');
+        const productPrice = parseFloat(addToCartBtn.getAttribute('data-price'));
+        const productImg = addToCartBtn.getAttribute('data-img');
+        const quantity = parseInt(quantityInput.value);
+        
+        if (!productName || isNaN(productPrice) || isNaN(quantity)) {
+            alert('Thông tin sản phẩm không hợp lệ!');
+            return;
+        }
+
+        let cartItems = JSON.parse(localStorage.getItem('cartItems')) || [];
+
+        const existingItemIndex = cartItems.findIndex(item => item.name === productName);
+
+        if (existingItemIndex > -1) {
+            cartItems[existingItemIndex].quantity += quantity;
+        } else {
+            cartItems.push({
+                name: productName,
+                price: productPrice,
+                img: productImg,
+                quantity: quantity
+            });
+        }
+
+        localStorage.setItem('cartItems', JSON.stringify(cartItems));
+        
+        // Không có alert ở đây
+            updateCartCount();
+            window.location.href = 'thongtinGiohang.html';
+        });
+    }
+    }); 
+
+    // Cập nhật số lượng sản phẩm trên icon giỏ hàng
+    function updateCartCount() {
+        const cartItems = JSON.parse(localStorage.getItem("cartItems")) || [];
+        const cartCount = cartItems.reduce((total, item) => total + item.quantity, 0);
+        const countEl = document.getElementById("cart-count"); 
+        if (countEl) {
+            countEl.textContent = `(${cartCount})`;
+        }
+    }
+
+    // Gọi hàm updateCartCount khi trang tải xong lần đầu để cập nhật số lượng
+    window.onload = updateCartCount;
+</script>
+</body>
+</html>

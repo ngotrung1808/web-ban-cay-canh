@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trang chủ</title>
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="shortcut icon" href="../images/tree.png" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+<style>
+    .leaf-container {
+        position: fixed; /* Cố định trên màn hình khi cuộn */
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none; 
+        z-index: 9999; 
+        overflow: hidden;
+    }
+
+    .leaf-petal {
+        position: absolute;
+        width: 12px;
+        height: 16px;
+        background-color: darkolivegreen; 
+        border-radius: 50% 50% 0 50%; 
+        opacity: 0.9;
+        transform: rotate(45deg);
+        animation: fall-leaf linear infinite; /* Áp dụng hiệu ứng rơi lặp lại */
+    }
+
+    @keyframes fall-leaf {
+        0% {
+            transform: translateY(-10%) rotate(0deg);
+            opacity: 0;
+        }
+        10% {
+            opacity: 0.9;
+        }
+        100% {
+            transform: translateY(100vh) rotate(360deg);
+            opacity: 0;
+        }
+    }
+
+    .cart-icon {
+        position: relative;
+        margin-left: 20px;
+        font-size: 18px;
+        font-weight: bold;
+    }
+
+    .cart-icon a {
+        text-decoration: none;
+    }
+</style>
+
+<body>
+    <script src="https://uhchat.net/code.php?f=8bbecd"></script>
+    <nav>
+        <div class="logo">
+            <img src="../images/tree.png" alt="Logo">
+        </div>
+        <ul>
+            <li><a href="index.html">Trang Chủ</a></li>
+            <li><a href="introduce.html">Giới Thiệu</a></li>
+            <li><a href="#">Sản Phẩm</a>
+                <ul class="logoCon">
+                    <li><a href="CCNoiThat.html">Cây Cảnh Nội Thất</a></li>
+                    <li><a href="CCNgoaiThat.html">Cây Cảnh Ngoại Thất</a></li>
+                    <li><a href="CTS.html">Cây Thủy Sinh</a></li>
+                </ul>
+             </li>
+             <li><a href="#">Liên Hệ</a></li>
+             <li><a href="#">Tin Tức</a></li>
+        </ul>
+        <div class="TK">
+            <input type="text" placeholder="Tìm kiếm cây cảnh...">
+            <button>Tìm Kiếm</button>
+        </div>
+        <div class="logo">
+            <ul>
+                <li><a href="login.html">Đăng Nhập</a></li>
+                <li><a href="ttk.html">Tạo tài khoản</a></li>
+                <li>
+            <a href="thongtinGiohang.html">
+                <i class="fas fa-shopping-cart"></i> <span id="cart-count">(0)</span>
+            </a>
+        </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!--<div class="banner">
+        <div class="banner-left">
+            <img src="../images/9.jpg" alt="">
+        </div>
+        <div class="banner-right">
+            <div class="banner-small">
+                <img src="../images/6.jpg" alt="">
+            </div>
+            <div class="banner-small">
+                <img src="../images/7.webp" alt="">
+            </div>
+        </div>
+    </div>-->
+
+    <div class="custom-slider">
+    <!-- Slide 1 -->
+        <div class="slide active">
+            <img src="../images/9.jpg" alt="">
+        <div class="slide-content">
+            <h2>Cây cảnh đẹp cho không gian sống</h2>
+            <p>Chọn cây phù hợp phong thủy, thanh lọc không khí, tăng tài lộc.</p>
+            <a href="sp14.html" class="btn-slide">Tìm hiểu thêm</a>
+        </div>
+    </div>
+
+    <!-- Slide 2 -->
+        <div class="slide">
+            <img src="../images/6.jpg" alt="">
+        <div class="slide-content">
+            <h2>Ưu đãi lớn trong tháng</h2>
+            <p>Giảm giá tới 50% cho các dòng cây trong nhà và văn phòng.</p>
+            <a href="sp11.html" class="btn-slide">Tìm hiểu thêm</a>
+        </div>
+    </div>
+
+    <!-- Slide 3 -->
+        <div class="slide">
+            <img src="../images/7.webp" alt="">
+        <div class="slide-content">
+            <h2>Giao hàng toàn quốc</h2>
+            <p>Giao nhanh, cây còn tươi, đúng mẫu 100%.</p>
+            <a href="sp16.html" class="btn-slide">Tìm hiểu thêm</a>
+        </div>
+    </div>
+
+  <!-- Nút chuyển -->
+        <button class="prev" onclick="changeSlide(-1)">&#10094;</button>
+        <button class="next" onclick="changeSlide(1)">&#10095;</button>
+    </div>
+
+ <!-- Chuyển slide -->
+<script>
+  let currentIndex = 0;
+  const slides = document.querySelectorAll(".custom-slider .slide");
+
+  function showSlide(index) {
+    slides.forEach(slide => slide.classList.remove("active"));
+    slides[index].classList.add("active");
+  }
+
+  function changeSlide(n) {
+    currentIndex += n;
+    if (currentIndex < 0) currentIndex = slides.length - 1;
+    if (currentIndex >= slides.length) currentIndex = 0;
+    showSlide(currentIndex);
+  }
+
+  // Tự động chuyển slide sau mỗi 4 giây
+  setInterval(() => {
+    changeSlide(1);
+  }, 4000);
+</script>
+
+<script>
+    // Lấy số lượng sản phẩm 
+    const cartItems = JSON.parse(localStorage.getItem("cartItems")) || [];
+    const cartCount = cartItems.reduce((total, item) => total + item.quantity, 0);
+
+    const countEl = document.getElementById("cart-count");
+    if (countEl) {
+        countEl.textContent = `(${cartCount})`;
+    }
+</script>
+
+<div class="leaf-container" id="leafContainer"></div>
+
+    <div class="SanPhamMoi">
+        <h2>SẢN PHẨM MỚI</h2>
+        <div class="DanhSachSanPham">
+            <div class="SanPham">
+                <div class="Ten">Cây Lưỡi Hổ</div>
+                <div class="img-wrapper">
+                    <img src="../images/cay-luoi-ho.jpg" alt="Cây Lưỡi Hổ">
+                </div>
+                <div class="Gia"><del>200.000VNĐ</del> 90.000VNĐ</div>
+                <button class="Mua" data-name="Cây Lưỡi Hổ" 
+                        data-price="90000" 
+                        data-img="../images/cay-luoi-ho.jpg"
+                        onclick="addToCart(this)">Mua hàng</button>
+                <a href="sp1.html"><button class="Mua">Giỏ hàng</button></a>
+            </div>
+            
+            <div class="SanPham">
+                <div class="Ten">Cây Sống Đời</div>
+                <div class="img-wrapper">
+                    <img src="../images/cay-song-doi.jpg" alt="Cây Sống Đời">
+                </div>
+                <div class="Gia"><del>150.000VNĐ</del> 120.000VNĐ</div>
+                <button class="Mua" data-name="Cây Sống Đời" 
+                        data-price="120000" 
+                        data-img="../images/cay-song-doi.jpg"
+                        onclick="addToCart(this)">Mua hàng</button>
+                <a href="sp2.html"><button class="Mua">Giỏ hàng</button></a>
+            </div>
+
+            <div class="SanPham">
+                <div class="Ten">Cây Kim Tiền</div>
+                <div class="img-wrapper">
+                    <img src="../images/cay-kim-tien.jpg" alt="Cây Kim Tiền" >
+                </div>
+                <div class="Gia"><del>400.000VNĐ</del> 250.000VNĐ</div>
+                <button class="Mua" data-name="Cây Kim Tiền" 
+                        data-price="250000" 
+                        data-img="../images/cay-kim-tien.jpg"
+                        onclick="addToCart(this)">Mua hàng</button>
+                <a href="sp3.html"><button class="Mua">Giỏ hàng</button></a>
+            </div>
+
+            <div class="SanPham">
+                <div class="Ten">Cây Mai Chỉ Thiên</div>
+                <div class="img-wrapper">
+                    <img src="../images/cmct.jpg" alt="Cây Mai Chỉ Thiên">
+                </div>
+                <div class="Gia"><del>500.000VNĐ</del> 250.000VNĐ</div>
+                <button class="Mua" data-name="Cây Mai Chỉ Thiên" 
+                        data-price="250000" 
+                        data-img="../images/cmct.jpg"
+                        onclick="addToCart(this)">Mua hàng</button>
+                <a href="sp4.html"><button class="Mua">Giỏ hàng</button></a>
+            </div>
+
+            <div class="SanPham">
+                <div class="Ten">Cây Sen Thái</div>
+                <div class="img-wrapper">
+                    <img src="../images/cay-sen-thai-1.jpg" alt="Cây Sen Thái">
+                </div>
+                <div class="Gia"><del>150.000VNĐ</del> 85.000VNĐ</div>
+                <button class="Mua" data-name="Cây Sen Thái" 
+                        data-price="85000" 
+                        data-img="../images/cay-sen-thai-1.jpg"
+                        onclick="addToCart(this)">Mua hàng</button>
+                <a href="sp5.html"><button class="Mua">Giỏ hàng</button></a>
+            </div>
+
+            <div class="SanPham">
+                <div class="Ten">Cây Vạn Niên</div>
+                <div class="img-wrapper">
+                    <img src="../images/caycanh.jpg" alt="Cây Vạn Niên" >
+                </div>
+                <div class="Gia"><del>250.000VNĐ</del> 100.000VNĐ</div>
+                <button class="Mua" data-name="Cây Vạn Niên" 
+                        data-price="100000" 
+                        data-img="../images/caycanh.jpg"
+                        onclick="addToCart(this)">Mua hàng</button>
+                <a href="sp6.html"><button class="Mua">Giỏ hàng</button></a>
+            </div>
+
+            <div class="SanPham">
+                <div class="Ten">Cây Sung Mỹ</div>
+                <div class="img-wrapper">
+                    <img src="../images/cay-sung-my-vuon-cay-viet.jpg" alt="Cây Sung Mỹ">
+                </div>
+                <div class="Gia"><del>500.000VNĐ</del> 250.000VNĐ</div>
+                <button class="Mua" data-name="Cây Sung Mỹ" 
+                        data-price="250000" 
+                        data-img="../images/cay-sung-my-vuon-cay-viet.jpg"
+                        onclick="addToCart(this)">Mua hàng</button>
+                <a href="sp7.html"><button class="Mua">Giỏ hàng</button></a>
+            </div>
+
+            <div class="SanPham">
+                <div class="Ten">Cây Đa Búp Đỏ</div>
+                <div class="img-wrapper">
+                    <img src="../images/cay-da-bup-do.jpg" alt="Cây Đa Búp Đỏ">
+                </div>
+                <div class="Gia"><del>400.000VNĐ</del> 200.000VNĐ</div>
+                <button class="Mua" data-name="Cây Đa Búp Đỏ" 
+                        data-price="200000" 
+                        data-img="../images/cay-da-bup-do.jpg"
+                        onclick="addToCart(this)">Mua hàng</button>
+                <a href="sp8.html"><button class="Mua">Giỏ hàng</button></a>
+            </div>
+
+            <div class="SanPham">
+                <div class="Ten">Xương rồng tháp</div>
+                <div class="img-wrapper">
+                    <img src="../images/xuong-rong-thap-1.jpg" alt="Xương rồng tháp">
+                </div>
+                <div class="Gia"><del>400.000VNĐ</del> 150.000VNĐ</div>
+                <button class="Mua" data-name="Xương rồng tháp" 
+                        data-price="150000" 
+                        data-img="../images/xuong-rong-thap-1.jpg"
+                        onclick="addToCart(this)">Mua hàng</button>
+                <a href="sp17.html"><button class="Mua">Giỏ hàng</button></a>
+            </div>
+
+            <div class="SanPham">
+                <div class="Ten">Cây Hải Đường</div>
+                <div class="img-wrapper">
+                    <img src="../images/chđ.jpg" alt="Cây Hải Đường">
+                </div>
+                <div class="Gia"><del>200.000VNĐ</del> 85.000VNĐ</div>
+                <button class="Mua" data-name="Cây Hải Đường" 
+                        data-price="85000" 
+                        data-img="../images/chđ.jpg"
+                        onclick="addToCart(this)">Mua hàng</button>
+                <a href="sp18.html"><button class="Mua">Giỏ hàng</button></a>
+            </div>
+
+            <div class="SanPham">
+                <div class="Ten">Cây Lưỡi Hổ Thái Vàng</div>
+                <div class="img-wrapper">
+                    <img src="../images/cay-luoi-ho-thai-vang.jpg" alt="Cây Lưỡi Hổ Thái Vàng">
+                </div>
+                <div class="Gia"><del>500.000VNĐ</del> 350.000VNĐ</div>
+                <button class="Mua" data-name="Cây Lưỡi Hổ Thái Vàng" 
+                        data-price="350000" 
+                        data-img="../images/cay-luoi-ho-thai-vang.jpg"
+                        onclick="addToCart(this)">Mua hàng</button>
+                <a href="sp19.html"><button class="Mua">Giỏ hàng</button></a>
+            </div>
+
+            <div class="SanPham">
+                <div class="Ten">Cây Thiết Mộc Lan</div>
+                <div class="img-wrapper">
+                    <img src="../images/thiet-moc-lan-vcv.jpg" alt="Cây Thiết Mộc Lan">
+                </div>
+                <div class="Gia"><del>1.000.000VNĐ</del> 650.000VNĐ</div>
+                <button class="Mua" data-name="Cây Thiết Mộc Lan" 
+                        data-price="650000" 
+                        data-img="../images/thiet-moc-lan-vcv.jpg"
+                        onclick="addToCart(this)">Mua hàng</button>
+                <a href="sp20.html"><button class="Mua">Giỏ hàng</button></a>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-left">
+                <img src="../images/thong-bao-voi-bo-cong-thuong.png" alt="Đã thông báo Bộ Công Thương">
+                <img src="../images/tin-nhiem.png" alt="100% Tin Nhiệm Quốc Gia">
+            </div>
+            <div class="footer-middle">
+                <h3>TRUY CẬP NHANH</h3>
+                <ul>
+                    <li><a href="#">Giới thiệu</a></li>
+                    <li><a href="#">Dịch Vụ</a></li>
+                    <li><a href="#">Blog - Tin Tức</a></li>
+                    <li><a href="#">Hỗ trợ</a></li>
+                    <li><a href="#">Chính sách đổi trả hàng</a></li>
+                </ul>
+            </div>
+            <div class="footer-right">
+                <h3>THÔNG TIN CÔNG TY:</h3>
+                <p><strong>CÔNG TY TNHH THƯƠNG MẠI VÀ DỊCH VỤ TIỆN ÍCH XANH</strong></p>
+                <p><strong>Mã số thuế:</strong> 0315502194</p>
+                <p><strong>Địa chỉ:</strong> 15 đường số 3, Khu dân cư Gia Hòa, Phước Long B, Tp Thủ Đức, TPHCM</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <h3>Liên hệ:</h3>
+            <p><strong>Vườn Cây Việt</strong> chuyên bán các loại cây cảnh để bàn, cây cảnh phong thủy, cho thuê cây cảnh, cây cảnh bonsai, tiểu cảnh terrarium và cung cấp các dịch vụ liên quan đến cây cảnh. 
+            <strong>Hotline:</strong> 0916066249. <strong>Email:</strong> tuongsinh@gmail.com</p>
+            <p><strong>Địa chỉ showroom:</strong> 15 đường số 3, Khu dân cư Gia Hòa, Phước Long B, Tp Thủ Đức, TPHCM</p>
+            <p class="tags">
+                <a href="#">cây cảnh phong thủy</a>, 
+                <a href="#">cây lưỡi hổ</a>, 
+                <a href="#">cây hợp mệnh kim</a>, 
+                <a href="#">cây cảnh mini</a>, 
+                <a href="#">cây cảnh văn phòng</a>, 
+                <a href="#">cây hồng môn</a>
+            </p>
+        </div>
+
+        <div class="footer-copy">
+            <p>Copyright © 2018 <strong>VUONCAYVIET.COM</strong></p>
+        </div>
+    </footer>
+
+<script>
+  // Hiệu ứng đổi màu tiêu đề khi hover
+  const tieuDe = document.querySelector(".SanPhamMoi h2");
+  tieuDe.addEventListener("mouseover", () => {
+    tieuDe.style.color = "orange";
+  });
+  tieuDe.addEventListener("mouseout", () => {
+    tieuDe.style.color = "black";
+  });
+
+  // Hiệu ứng phóng to ảnh khi hover
+  const anhSanPham = document.querySelectorAll(".SanPham img");
+  anhSanPham.forEach(img => {
+    img.style.transition = "transform 0.3s ease";
+    img.addEventListener("mouseover", () => {
+      img.style.transform = "scale(1.1)";
+    });
+    img.addEventListener("mouseout", () => {
+      img.style.transform = "scale(1)";
+    });
+  });
+
+// Hiệu ứng lá rơi
+  function createLeaf() {
+        const leaf = document.createElement("div");
+        leaf.classList.add("leaf-petal");
+
+        // Random vị trí và thời gian rơi
+        leaf.style.left = Math.random() * 100 + "vw";
+        leaf.style.animationDuration = 4 + Math.random() * 5 + "s";
+        leaf.style.opacity = Math.random().toFixed(1);
+        leaf.style.transform = `rotate(${Math.random() * 360}deg)`;
+
+        document.getElementById("leafContainer").appendChild(leaf);
+
+        // Xóa lá sau khi rơi xong
+        setTimeout(() => {
+            leaf.remove();
+        }, 8000);
+    }
+
+    // Tạo lá mỗi 300ms
+    setInterval(createLeaf, 300);
+</script>
+
+<script>
+    // Hàm để thêm sản phẩm vào giỏ hàng
+    function addToCart(button) {
+        const productName = button.getAttribute('data-name');
+        const productPrice = parseFloat(button.getAttribute('data-price'));
+        const productImg = button.getAttribute('data-img');
+
+        // Lấy giỏ hàng hiện có từ localStorage
+        let cartItems = JSON.parse(localStorage.getItem('cartItems')) || [];
+
+        // Kiểm tra nếu sản phẩm đã tồn tại
+        const existingItem = cartItems.find(item => item.name === productName);
+
+        if (existingItem) {
+            // Nếu có, tăng số lượng
+            existingItem.quantity += 1;
+        } else {
+            // Nếu chưa, thêm sản phẩm mới
+            cartItems.push({
+                name: productName,
+                price: productPrice,
+                img: productImg,
+                quantity: 1
+            });
+        }
+
+        // Lưu giỏ hàng đã cập nhật vào localStorage
+        localStorage.setItem('cartItems', JSON.stringify(cartItems));
+
+        // Cập nhật số lượng sản phẩm trên icon giỏ hàng ngay lập tức
+        updateCartCount();
+
+    }
+
+    // Hàm cập nhật số lượng sản phẩm trên icon giỏ hàng
+    function updateCartCount() {
+        const cartItems = JSON.parse(localStorage.getItem("cartItems")) || [];
+        const cartCount = cartItems.length; // Đếm số lượng phần tử trong mảng
+        const countEl = document.getElementById("cart-count");
+        if (countEl) {
+            countEl.textContent = `(${cartCount})`;
+        }
+    }
+    
+    // Gọi hàm này khi trang được tải để hiển thị số lượng giỏ hàng ban đầu
+    window.onload = updateCartCount;
+</script>
+</body>
+</html>

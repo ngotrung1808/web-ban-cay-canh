@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .form-group{
+            margin: 15px 2px;
+        }
+        .form-control{
+            margin: 3px 0px;
+            padding: 5px;
+            width: 225px;
+            border: none;
+            border-radius: 3px;
+            box-shadow: 0 0 3px black;
+            outline: none;
+            display: block;
+        }
+        .form-control:focus{
+            box-shadow: 0px 0px 3px rgb(116, 116, 127);
+        }
+        .button{
+            margin: 3px 0px;
+            padding: 5px;
+            border-radius: 3px;
+            box-shadow: 0 0 3px rgb(53, 52, 52);
+            outline: none;
+        }
+        .button:focus{
+            box-shadow: 0px 0px 3px rgb(10, 10, 10);
+        }
+    </style>
+</head>
+<body>
+    <form>
+        <div class="form-group">
+            <label>Họ Và Tên</label>
+            <input type="text" class="form-control">
+        </div>
+        <div class="form-group">
+            <label>Giới Tính</label>
+            <input type="radio" value="1">Nam
+            <input type="radio"value="2">Nữ
+            <input type="radio"value="3">Khác
+        </div>
+        <div class="form-group">
+            <label>Hình Ảnh</label>
+            <input type="file" class="form-control">
+        </div>
+        <div class="form-group">
+            <label>Quốc Tịch</label>
+            <select >
+                <option>Việt Nam</option>
+                <option>Thái Lan </option>
+                <option>Lào </option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Sở Thích</label>
+            <input type="checkbox">Thể Thao
+            <input type="checkbox">Du Dịch 
+            <input type="checkbox"> Âm Nhạc 
+            <input type="checkbox"> Ẩm Thực
+        </div>
+        <div class="form-group">
+            <label>Ghi Chú</label>
+            <textarea rows="3" cols="30" class="form-control"></textarea>
+        </div>
+        <div class="form-group">
+            <button class="button">Đăng Nhập </button>
+            <button class="button">Nhập Lại </button>
+        </div>
+    </form>
+</body>
+</html>

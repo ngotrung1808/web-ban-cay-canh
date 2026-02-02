@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng nhập</title>
+    <link rel="shortcut icon" href="../images/tree.png" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;                     
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: white;
+        }
+
+        nav {
+            background-color: greenyellow;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 20px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            margin-top: 0;
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1000; /* Giúp menu luôn nổi trên */
+        }
+
+        .logo img {
+            width: 100px;
+            object-fit: cover;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 10px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            padding: 8px 12px;
+            font-weight: bold;
+            color: black;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover {
+            background-color: darkgreen;
+            color: white;
+            box-shadow: 0px 4px 15px rgba(68, 63, 63, 0.5);
+        }
+
+        nav ul li {
+            position: relative;
+        }
+
+        nav ul li .logoCon {
+            display: none;
+            position: absolute;
+            background-color: greenyellow;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+            list-style: none;
+            padding: 10px 0;
+            min-width: 180px;
+            border-radius: 5px;
+            white-space: nowrap;
+            line-height: 40px;
+        }
+
+        nav ul li:hover .logoCon {
+            display: block;
+        }
+
+        .TK {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .TK input {
+            padding: 8px;
+            border: 2px solid orange;
+            border-radius: 5px;
+            outline: none;
+        }
+
+        .TK button {
+            background-color: orange;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            min-height: 100vh;
+            background-color: #ddd;
+            margin: 0;
+            padding-top: 80px;
+        }
+        .login-container {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            margin-top: 100px; 
+            margin-bottom: 100px; 
+            width: 350px;
+        }
+        .login-container h2 {
+            margin-bottom: 20px;
+            font-size: 24px;
+            color: #333;
+        }
+      
+        .input-group {
+            display: flex;
+            align-items: center;
+            background: #f1f1f1;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 15px;
+        }
+
+        .input-group i {
+            margin-right: 10px;
+            color: #555;
+        }
+
+        .input-group input {
+            border: none;
+            background: none;
+            outline: none;
+            flex: 1;
+        }
+        
+        #login-btn {
+            background: #ff5722;
+            color: white;
+            border: none;
+            padding: 10px;
+            width: 100%;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 5px;
+            margin: 10px 0;
+        }
+
+        #login-btn:hover {
+            background: #e64a19;
+        }
+
+        .forgot-register a {
+            text-decoration: none;
+            color: #ff5722;
+            font-size: 14px;
+        }
+
+        .forgot-register a:hover {
+            text-decoration: underline;
+        }
+
+        .social-login p {
+            margin-top: 15px;
+            font-size: 14px;
+        }
+
+        .facebook-btn, .google-btn {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+
+        .facebook-btn {
+            background: #3b5998;
+            color: white;
+        }
+
+        .google-btn {
+            background: #db4437;
+            color: white;
+        }
+
+
+        .facebook-btn i, .google-btn i {
+            margin-right: 10px;
+        }
+        footer {
+            background-color: #ffffff;
+            padding: 30px 40px;
+            font-family: Arial, sans-serif;
+        }
+
+        .footer-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 40px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #ddd;
+        }
+
+        .footer-left {
+            display: flex;
+            flex-direction: column;
+            align-items: center; 
+            gap: 10px;
+            flex-shrink: 0;
+        }
+
+        .footer-left img {
+            width: 100px;
+            display: block;
+        }
+
+        .footer-middle {
+            flex: 1;
+            text-align: left;
+        }
+
+        .footer-middle h3 {
+            margin-bottom: 12px;
+            color: #333;
+            font-size: 18px;
+        }
+
+        .footer-middle ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .footer-middle ul li {
+            margin-bottom: 5px;
+        }
+
+        .footer-middle ul li a {
+            text-decoration: none;
+            color: black;
+            transition: 0.3s;
+        }
+
+        .footer-middle ul li a:hover {
+            color: green;
+            text-decoration: underline;
+        }
+
+        .footer-right {
+            flex: 1;
+            text-align: left;
+        }
+
+        .footer-right h3 {
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+
+        .footer-right p {
+            margin-bottom: 5px;
+            color: #333;
+            font-size: 14px;
+        }
+
+        .footer-contact {
+            background: #ddd;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 5px;
+        }
+
+        .footer-contact h3 {
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+
+        .footer-contact p {
+            font-size: 14px;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .footer-links {
+            margin-top: 10px;
+            text-align: center;
+        }
+
+        .footer-links a {
+            color: blue;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+
+        .footer-copy {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 14px;
+            color: black;
+            font-weight: bold;
+        }
+        .footer-bottom {
+            background: #ddd;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 5px;
+        }
+
+        .footer-bottom h3 {
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+
+        .footer-bottom p {
+            font-size: 14px;
+            color: #333;
+        }
+
+        .footer-bottom .tags a {
+            color: blue;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .footer-bottom .tags a:hover {
+            text-decoration: underline;
+        }
+
+        .leaf-container {
+        position: fixed; /* Cố định trên màn hình khi cuộn */
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none; 
+        z-index: 9999; 
+        overflow: hidden;
+    }
+
+    .leaf-petal {
+        position: absolute;
+        width: 12px;
+        height: 16px;
+        background-color: darkolivegreen; 
+        border-radius: 50% 50% 0 50%; 
+        opacity: 0.9;
+        transform: rotate(45deg);
+        animation: fall-leaf linear infinite; /* Áp dụng hiệu ứng rơi lặp lại */
+    }
+
+    @keyframes fall-leaf {
+        0% {
+            transform: translateY(-10%) rotate(0deg);
+            opacity: 0;
+        }
+        10% {
+            opacity: 0.9;
+        }
+        100% {
+            transform: translateY(100vh) rotate(360deg);
+            opacity: 0;
+        }
+    }
+
+    .cart-icon {
+        position: relative;
+        margin-left: 20px;
+        font-size: 18px;
+        font-weight: bold;
+    }
+
+    .cart-icon a {
+        text-decoration: none;
+    }
+
+    .alert {
+    position: fixed; /* Đặt vị trí cố định */
+    top: 80px; /* Hiện ngay dưới thanh menu */
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9999; /* LUÔN nằm trên các phần khác */
+    padding: 12px 20px;
+    background-color: #f44336;
+    color: white;
+    font-weight: bold;
+    border-radius: 5px;
+    box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.2);
+    display: none;
+    animation: fadeInOut 2.5s forwards;
+    }
+
+    .alert.success {
+    background-color: #4CAF50;
+    }
+
+    .alert.error {
+        background-color: #f44336;
+        color: white;
+    }
+
+    @keyframes fadeInOut {
+        0% { opacity: 0; }
+        10% { opacity: 1; }
+        90% { opacity: 1; }
+        100% { opacity: 0; }
+    }
+
+    .error-message {
+        color: red; /* Màu chữ đỏ */
+        font-size: 12px; /* Kích thước chữ nhỏ */
+        margin-top: -14px; /* Tạo khoảng cách với ô input phía trên */
+        margin-bottom: 1px; /* Tạo khoảng cách với ô input tiếp theo */
+        display: none; /* Ban đầu ẩn đi */
+        text-align: left;
+}
+    </style>
+</head>
+<body>
+    <script src="https://uhchat.net/code.php?f=8bbecd"></script>
+    <nav>
+        <div class="logo">
+            <img src="../images/tree.png" alt="Logo">
+        </div>
+        <ul>
+            <li><a href="index.html" >Trang Chủ</a></li>
+            <li><a href="introduce.html">Giới Thiệu</a></li>
+            <li><a href="#">Sản Phẩm</a>
+                <ul class="logoCon">
+                    <li><a href="CCNoiThat.html">Cây Cảnh Nội Thất</a></li>
+                    <li><a href="CCNgoaiThat.html">Cây Cảnh Ngoại Thất</a></li>
+                    <li><a href="CTS.html">Cây Thủy Sinh</a></li>
+                </ul>
+             </li>
+             <li><a href="#">Liên Hệ</a></li>
+             <li><a href="#">Tin Tức</a></li>
+        </ul>
+        <div class="TK">
+            <input type="text" placeholder="Tìm kiếm cây cảnh...">
+            <button>Tìm Kiếm</button>
+        </div>
+        <div class="logo1">
+            <ul>
+                <li><a href="ttk.html" >Tạo tài khoản</a></li>
+                <li>
+            <a href="thongtinGiohang.html">
+                <i class="fas fa-shopping-cart"></i> <span id="cart-count">(0)</span>
+            </a>
+        </li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="leaf-container" id="leafContainer"></div>
+    <div id="alertBox" class="alert" style="display: none;"></div>
+
+
+    <div class="login-container">
+        <h2>ĐĂNG NHẬP</h2>        
+        <div class="login-form">
+            <span id="email-error" class="error-message"></span>
+            <div class="input-group">
+                <i class="fas fa-envelope"></i>
+                <input type="email" id="email" placeholder="Nhập email..">
+            </div>
+
+            <span id="password-error" class="error-message"></span>
+            <div class="input-group">
+                <i class="fas fa-key"></i>
+                <input type="password" id="password" placeholder="Nhập mật khẩu..">
+            </div>
+        
+            <button id="login-btn" onclick="login()">
+                <i class="fas fa-lock"></i> ĐĂNG NHẬP
+            </button>
+    
+            <div class="forgot-register">
+                <a href="password.html">Quên mật khẩu</a> | <a href="ttk.html">Đăng ký</a>
+            </div>
+        </div>
+    
+        <div class="social-login">
+            <p>Đăng nhập bằng tài khoản mạng xã hội</p>
+            <button class="facebook-btn">
+                <i class="fab fa-facebook"></i> Đăng nhập với Facebook
+            </button>
+            <button class="google-btn">
+                <i class="fab fa-google"></i> Login with Google
+            </button>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-left">
+                <img src="../images/thong-bao-voi-bo-cong-thuong.png" alt="Đã thông báo Bộ Công Thương">
+                <img src="../images/tin-nhiem.png" alt="100% Tin Nhiệm Quốc Gia">
+            </div>
+            <div class="footer-middle">
+                <h3>TRUY CẬP NHANH</h3>
+                <ul>
+                    <li><a href="#">Giới thiệu</a></li>
+                    <li><a href="#">Dịch Vụ</a></li>
+                    <li><a href="#">Blog - Tin Tức</a></li>
+                    <li><a href="#">Hỗ trợ</a></li>
+                    <li><a href="#">Chính sách đổi trả hàng</a></li>
+                </ul>
+            </div>
+            <div class="footer-right">
+                <h3>THÔNG TIN CÔNG TY:</h3>
+                <p><strong>CÔNG TY TNHH THƯƠNG MẠI VÀ DỊCH VỤ TIỆN ÍCH XANH</strong></p>
+                <p><strong>Mã số thuế:</strong> 0315502194</p>
+                <p><strong>Địa chỉ:</strong> 15 đường số 3, Khu dân cư Gia Hòa, Phước Long B, Tp Thủ Đức, TPHCM</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <h3>Liên hệ:</h3>
+            <p><strong>Vườn Cây Việt</strong> chuyên bán các loại cây cảnh để bàn, cây cảnh phong thủy, cho thuê cây cảnh, cây cảnh bonsai, tiểu cảnh terrarium và cung cấp các dịch vụ liên quan đến cây cảnh. 
+            <strong>Hotline:</strong> 0916066249. <strong>Email:</strong> tuongsinh@gmail.com</p>
+            <p><strong>Địa chỉ showroom:</strong> 15 đường số 3, Khu dân cư Gia Hòa, Phước Long B, Tp Thủ Đức, TPHCM</p>
+            <p class="tags">
+                <a href="#">cây cảnh phong thủy</a>, 
+                <a href="#">cây lưỡi hổ</a>, 
+                <a href="#">cây hợp mệnh kim</a>, 
+                <a href="#">cây cảnh mini</a>, 
+                <a href="#">cây cảnh văn phòng</a>, 
+                <a href="#">cây hồng môn</a>
+            </p>
+        </div>
+
+        <div class="footer-copy">
+            <p>Copyright © 2018 <strong>VUONCAYVIET.COM</strong></p>
+        </div>
+    </footer>
+    <script>
+        // Hiệu ứng lá rơi
+    function createLeaf() {
+        const leaf = document.createElement("div");
+        leaf.classList.add("leaf-petal");
+
+    // Random vị trí và thời gian rơi
+        leaf.style.left = Math.random() * 100 + "vw";
+        leaf.style.animationDuration = 4 + Math.random() * 5 + "s";
+        leaf.style.opacity = Math.random().toFixed(1);
+        leaf.style.transform = `rotate(${Math.random() * 360}deg)`;
+
+        document.getElementById("leafContainer").appendChild(leaf);
+
+        // Xóa lá sau khi rơi xong
+        setTimeout(() => {
+            leaf.remove();
+        }, 8000);
+    }
+
+    // Tạo lá mỗi 300ms
+    setInterval(createLeaf, 300);
+
+    // Lấy số lượng sản phẩm 
+    const cartItems = JSON.parse(localStorage.getItem("cartItems")) || [];
+    const cartCount = cartItems.reduce((total, item) => total + item.quantity, 0);
+
+    const countEl = document.getElementById("cart-count");
+    if (countEl) {
+        countEl.textContent = `(${cartCount})`;
+    }
+    </script>
+
+<script>
+function login() {
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value.trim();
+    const emailError = document.getElementById("email-error");
+    const passwordError = document.getElementById("password-error");
+    
+    // Ẩn tất cả các thông báo lỗi cũ
+    emailError.style.display = "none";
+    passwordError.style.display = "none";
+
+    let hasError = false;
+
+    // Kiểm tra email
+    if (email === "") {
+        emailError.textContent = "Vui lòng nhập Email!";
+        emailError.style.display = "block";
+        hasError = true;
+        // Tự động ẩn thông báo lỗi sau 2.5 giây
+        setTimeout(() => {
+            emailError.style.display = "none";
+        }, 2500); // 2500ms = 2.5 giây
+    }
+
+    // Kiểm tra mật khẩu
+    if (password === "") {
+        passwordError.textContent = "Vui lòng nhập Mật khẩu!";
+        passwordError.style.display = "block";
+        hasError = true;
+        // Tự động ẩn thông báo lỗi sau 2.5 giây
+        setTimeout(() => {
+            passwordError.style.display = "none";
+        }, 2500); // 2500ms = 2.5 giây
+    }
+
+    // Nếu không có lỗi, thực hiện đăng nhập
+    if (!hasError) {
+        alert("Đăng nhập thành công!");
+    }
+}
+</script>
+</body>
+</html>

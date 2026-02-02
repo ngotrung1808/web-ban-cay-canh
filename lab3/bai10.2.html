@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .form-group{
+            margin: 10px 0px;
+        }
+        .form-control{
+            outline: none;
+            display: block;
+            padding: 5px;
+            border: 2px solid black;
+            border-radius: 3px;
+            width: 390px;
+        }
+        .form-group label {
+            font-weight: bold;
+            font-variant: small-caps;
+        }
+        .form-button{
+            padding: 4px 7px;
+            outline: auto;
+            border: none;
+            font-weight: bold;
+            border-radius: 20px;
+            background-color:white;
+            box-shadow:inset 0 0 20px blue;
+        }
+        .form-button:hover{
+            color: blue;
+            box-shadow:inset 0 0 20px orangered;
+        }
+    </style>
+</head>
+<body>
+    <form>
+        <div class="form-group">
+            <label> Họ Và Tên</label>
+            <input type="text" class="form-control">
+        </div>
+        <div class="form-group">
+           <fieldset   class="form-control">
+            <legend>Giới Tính: </legend>
+            <label><input type="radio" name="gioitinh">Nam</label>
+            <label><input type="radio" name="gioitinh">Nữ </label>
+           </fieldset>
+        </div>
+        <div class="form-group">
+            <label>Ngày Sinh </label>
+            <input type="date" class="form-control">
+        </div>
+        <div class="form-group">
+            <label>Điểm </label>
+            <input type="number" min="0" max="10" step="0.25" class="form-control">
+        </div> 
+        <div class="form-group">
+            <label>Nghề Nghiệp</label>
+            <input list="nghenghiep" class="form-control">
+            <datalist id="nghenghiep">
+                <option value="Công Nghệ Thông Tin "> </option>
+                <option value="Thiết Kế Đồ Họa">  </option>
+                <option value="Lập Trình Di Động"> </option>
+                <option value="Thiết Kế Website"></option>
+            </datalist>
+        </div>
+        <div class="form-group">
+            <fieldset class="form-control" >
+                    <legend> Sở Thích </legend>
+                    <label ><input type="checkbox" value="1"> Thể Thao</label>
+                    <label ><input type="checkbox" value="2"> Du Lịch </label>
+                    <label ><input type="checkbox" value="3"> Ẩm Thực </label>
+                    <label><input type="checkbox"value="4"> Nhảy Múa </label>
+            </fieldset>
+        </div>
+        <div class="form-group">
+            <label>Ghi Chú </label>
+            <textarea rows="3" cols="30" class="form-control"></textarea>
+        </div>
+        <div class="form-group">
+            <button class="form-button">Đăng Kí</button>
+            <button class="form-button">Nhập Lại</button>
+        </div>
+    </form>
+</body>
+</html>

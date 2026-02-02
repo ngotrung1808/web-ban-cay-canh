@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giỏ hàng</title>
+    <link rel="shortcut icon" href="../images/tree.png" type="image/x-icon">
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <style>
+       .left
+        {
+            width: 60%;
+        } 
+        .right
+        {
+            width: 40%;
+            padding: 0 20px;
+        }
+       table
+       {
+        border-collapse: collapse;
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 20px;
+        text-align: center;
+        margin-top: 20px;
+        background-color: #ffff;
+       }
+       tr,th,td{
+        border-bottom: 1px solid white;
+        height: 30px
+       }
+        .table tr,.table th,.table td{ 
+        height: 30px;
+        border: 0;
+        background-color: aqua;
+       }
+       td:nth-child(1)
+       {
+        width: 10%;
+       }
+       td:nth-child(2)
+       {
+        width: 10%;
+       }
+       *{
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+       }
+       body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+        }
+        .cart-container {
+            width: 80%;
+            margin: 30px auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+        th, td {
+            border: 1px solid black;
+            padding: 10px;
+            text-align: center;
+        }
+        th {
+            background-color: rgb(141, 139, 139);
+            padding: 7px;
+        }
+        .total {
+            text-align: center; 
+            font-size: 20px;
+            font-weight: bold;
+            color: red;
+            margin-top: 10px;
+            width: 100%;
+            display: flex;
+            justify-content: center; 
+            
+        }
+        .buttons {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        .buttons button {
+            background-color: orange;
+            border: none;
+            padding: 10px 20px;
+            margin: 5px;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        .leaf-container {
+        position: fixed; /* Cố định trên màn hình khi cuộn */
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none; 
+        z-index: 9999; 
+        overflow: hidden;
+        }
+
+        .leaf-petal {
+            position: absolute;
+            width: 12px;
+            height: 16px;
+            background-color: darkolivegreen; 
+            border-radius: 50% 50% 0 50%; 
+            opacity: 0.9;
+            transform: rotate(45deg);
+            animation: fall-leaf linear infinite; /* Áp dụng hiệu ứng rơi lặp lại */
+        }
+
+        @keyframes fall-leaf {
+            0% {
+                transform: translateY(-10%) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.9;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .cart-icon {
+            position: relative;
+            margin-left: 20px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .cart-icon a {
+            text-decoration: none;
+        }
+
+        .cart-container input[type="number"] {
+            width: 50px; /* Điều chỉnh chiều rộng của ô */
+            text-align: center;
+            font-size: 14px; /* Điều chỉnh kích thước của số */
+            padding: 2px;
+        }
+
+    </style>
+</head>
+<body>
+    <script src="https://uhchat.net/code.php?f=8bbecd"></script>
+    <!-- menu -->
+    <nav>
+        <div class="logo">
+            <img src="../images/tree.png" alt="Logo">
+        </div>
+        <ul>
+            <li><a href="index.html">Trang Chủ</a></li>
+            <li><a href="introduce.html">Giới Thiệu</a></li>
+            <li><a href="#">Sản Phẩm</a>
+                <ul class="logoCon">
+                    <li><a href="CCNoiThat.html">Cây Cảnh Nội Thất</a></li>
+                    <li><a href="CCNgoaiThat.html">Cây Cảnh Ngoại Thất</a></li>
+                    <li><a href="CTS.html">Cây Thủy Sinh</a></li>
+                </ul>
+             </li>
+             <li><a href="#">Liên Hệ</a></li>
+             <li><a href="#">Tin Tức</a></li>
+        </ul>
+        <div class="TK">
+            <input type="text" placeholder="Tìm kiếm cây cảnh...">
+            <button>Tìm Kiếm</button>
+        </div>
+        <div class="logo1">
+            <ul>
+                <li><a href="login.html">Đăng Nhập</a></li>
+                <li><a href="ttk.html">Tạo tài khoản</a></li>
+                <li>
+            <a href="thongtinGiohang.html">
+                <i class="fas fa-shopping-cart"></i> <span id="cart-count">(0)</span>
+            </a>
+        </li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="leaf-container" id="leafContainer"></div>
+
+    <!--main-->
+    <!--<div class="cart-container">
+        <h2>GIỎ HÀNG</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>STT</th>
+                    <th>HÌNH ẢNH</th>
+                    <th>TÊN SẢN PHẨM</th>
+                    <th>ĐƠN GIÁ</th>
+                    <th>SỐ LƯỢNG</th>
+                    <th>THÀNH TIỀN</th>
+                    <th>XÓA</th>
+                </tr>
+            </thead>
+        <tbody>
+                <tr>
+                    <td>1</td>
+                    <td><img src="../images/cay-da-bup-do.jpg" alt="Cây Đa Búp Đỏ" width="100"></td>
+                    <td>Cây Đa Búp Đỏ</td>
+                    <td>200,000 VNĐ</td>
+                    <td>    
+                        <input type="number" name="" id="" min="1" max="10" value="1">
+                    </td>
+                    <td>200,000 đ</td>
+                    <td><a href="#" style="color: red;">Xóa</a></td>
+                </tr>
+                
+                <tr>
+                    <td>2</td>
+                    <td><img src="../images/cay-luoi-ho.jpg" alt="Cây Lưỡi Hổ" width="100"></td>
+                    <td>Cây Lưỡi Hổ</td>
+                    <td>90.000VNĐ</td>
+                    <td>
+                        <input type="number" name="" id="" min="1" max="10" value="1">
+                    </td>
+                    <td>90.000VNĐ</td>
+                    <td><a href="#" style="color: red;">Xóa</a></td>
+                </tr>
+            </tbody>
+        </table>
+        <div class="total">Tổng cộng: 0đ</div> 
+        <div class="buttons">
+            <button>THANH TOÁN</button>
+            <button onclick="window.location.href='index.html'">CHỌN THÊM SẢN PHẨM</button>
+        </div>
+    </div>-->
+
+    <div class="cart-container">
+    <h2>GIỎ HÀNG</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>STT</th>
+                <th>HÌNH ẢNH</th>
+                <th>TÊN SẢN PHẨM</th>
+                <th>ĐƠN GIÁ</th>
+                <th>SỐ LƯỢNG</th>
+                <th>THÀNH TIỀN</th>
+                <th>XÓA</th>
+            </tr>
+        </thead>
+            <tbody></tbody>
+    </table>
+        <div class="total">Tổng cộng: 0đ</div> 
+        <div class="buttons">
+            <button>THANH TOÁN</button>
+            <button onclick="window.location.href='index.html'">CHỌN THÊM SẢN PHẨM</button>
+        </div>
+    </div>
+
+    <script>
+    // Lấy số lượng sản phẩm 
+    const cartItems = JSON.parse(localStorage.getItem("cartItems")) || [];
+    const cartCount = cartItems.reduce((total, item) => total + item.quantity, 0);
+
+    const countEl = document.getElementById("cart-count");
+    if (countEl) {
+        countEl.textContent = `(${cartCount})`;
+    }
+    </script>
+
+    
+     <!-- Footer Section -->
+     <footer>
+        <div class="footer-container">
+            <div class="footer-left">
+                <img src="../images/thong-bao-voi-bo-cong-thuong.png" alt="Đã thông báo Bộ Công Thương">
+                <img src="../images/tin-nhiem.png" alt="100% Tin Nhiệm Quốc Gia">
+            </div>
+            <div class="footer-middle">
+                <h3>TRUY CẬP NHANH</h3>
+                <ul>
+                    <li><a href="#">Giới thiệu</a></li>
+                    <li><a href="#">Dịch Vụ</a></li>
+                    <li><a href="#">Blog - Tin Tức</a></li>
+                    <li><a href="#">Hỗ trợ</a></li>
+                    <li><a href="#">Chính sách đổi trả hàng</a></li>
+                </ul>
+            </div>
+            <div class="footer-right">
+                <h3>THÔNG TIN CÔNG TY:</h3>
+                <p><strong>CÔNG TY TNHH THƯƠNG MẠI VÀ DỊCH VỤ TIỆN ÍCH XANH</strong></p>
+                <p><strong>Mã số thuế:</strong> 0315502194</p>
+                <p><strong>Địa chỉ:</strong> 15 đường số 3, Khu dân cư Gia Hòa, Phước Long B, Tp Thủ Đức, TPHCM</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <h3>Liên hệ:</h3>
+            <p><strong>Vườn Cây Việt</strong> chuyên bán các loại cây cảnh để bàn, cây cảnh phong thủy, cho thuê cây cảnh, cây cảnh bonsai, tiểu cảnh terrarium và cung cấp các dịch vụ liên quan đến cây cảnh. 
+            <strong>Hotline:</strong> 0916066249. <strong>Email:</strong> tuongsinh@gmail.com</p>
+            <p><strong>Địa chỉ showroom:</strong> 15 đường số 3, Khu dân cư Gia Hòa, Phước Long B, Tp Thủ Đức, TPHCM</p>
+            <p class="tags">
+                <a href="#">cây cảnh phong thủy</a>, 
+                <a href="#">cây lưỡi hổ</a>, 
+                <a href="#">cây hợp mệnh kim</a>, 
+                <a href="#">cây cảnh mini</a>, 
+                <a href="#">cây cảnh văn phòng</a>, 
+                <a href="#">cây hồng môn</a>
+            </p>
+        </div>
+
+        <div class="footer-copy">
+            <p>Copyright © 2018 <strong>VUONCAYVIET.COM</strong></p>
+        </div>
+    </footer>
+
+    <script>
+    // Hiệu ứng lá rơi
+    function createLeaf() {
+        const leaf = document.createElement("div");
+        leaf.classList.add("leaf-petal");
+
+    // Random vị trí và thời gian rơi
+        leaf.style.left = Math.random() * 100 + "vw";
+        leaf.style.animationDuration = 4 + Math.random() * 5 + "s";
+        leaf.style.opacity = Math.random().toFixed(1);
+        leaf.style.transform = `rotate(${Math.random() * 360}deg)`;
+
+        document.getElementById("leafContainer").appendChild(leaf);
+
+        // Xóa lá sau khi rơi xong
+        setTimeout(() => {
+            leaf.remove();
+        }, 8000);
+    }
+
+    // Tạo lá mỗi 300ms
+    setInterval(createLeaf, 300);
+    </script>
+
+    <script>
+    // Lấy số lượng sản phẩm và hiển thị lên icon giỏ hàng
+    function updateCartCount() {
+        const cartItems = JSON.parse(localStorage.getItem("cartItems")) || [];
+        const cartCount = cartItems.length; // Đếm số lượng phần tử trong mảng
+        const countEl = document.getElementById("cart-count");
+        if (countEl) {
+            countEl.textContent = `(${cartCount})`;
+        }
+    }
+    
+    // Hàm hiển thị sản phẩm trong giỏ hàng
+    function renderCartItems() {
+        const cartItems = JSON.parse(localStorage.getItem("cartItems")) || [];
+        const tableBody = document.querySelector('.cart-container tbody');
+        const totalElement = document.querySelector('.total');
+        let total = 0;
+
+        // Xóa nội dung bảng cũ để tránh lặp lại
+        tableBody.innerHTML = '';
+
+        if (cartItems.length === 0) {
+            // Hiển thị thông báo nếu giỏ hàng trống
+            const emptyRow = document.createElement('tr');
+            emptyRow.innerHTML = `<td colspan="7"></td>`;
+            tableBody.appendChild(emptyRow);
+        } else {
+            // Lặp qua từng sản phẩm và tạo hàng cho bảng
+            cartItems.forEach((item, index) => {
+                const row = document.createElement('tr');
+                const subtotal = item.price * item.quantity;
+                total += subtotal;
+
+                row.innerHTML = `
+                    <td>${index + 1}</td>
+                    <td><img src="${item.img}" alt="${item.name}" width="100"></td>
+                    <td>${item.name}</td>
+                    <td>${item.price.toLocaleString('vi-VN')} VNĐ</td>
+                    <td>
+                        <input type="number" min="1" max="10" value="${item.quantity}" onchange="updateQuantity(${index}, this.value)">
+                    </td>
+                    <td>${subtotal.toLocaleString('vi-VN')} VNĐ</td>
+                    <td><a href="#" style="color: red;" onclick="removeItem(${index})">Xóa</a></td>
+                `;
+                tableBody.appendChild(row);
+            });
+        }
+        
+        // Cập nhật tổng tiền
+        totalElement.textContent = `Tổng cộng: ${total.toLocaleString('vi-VN')} VNĐ`;
+    }
+
+    // Hàm cập nhật số lượng sản phẩm
+    function updateQuantity(index, newQuantity) {
+        let items = JSON.parse(localStorage.getItem("cartItems"));
+        items[index].quantity = parseInt(newQuantity);
+        localStorage.setItem("cartItems", JSON.stringify(items));
+        renderCartItems(); // Cập nhật lại giỏ hàng mà không cần tải lại trang
+        updateCartCount();
+    }
+
+    // Hàm xóa sản phẩm
+    function removeItem(index) {
+        let items = JSON.parse(localStorage.getItem("cartItems"));
+        items.splice(index, 1);
+        localStorage.setItem("cartItems", JSON.stringify(items));
+        renderCartItems(); // Cập nhật lại giỏ hàng mà không cần tải lại trang
+        updateCartCount();
+    }
+
+    // Gọi các hàm khi trang được tải
+    window.onload = function() {
+        updateCartCount();
+        renderCartItems();
+    };
+    </script>
+</body>
+</html>
